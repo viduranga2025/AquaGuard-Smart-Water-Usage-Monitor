@@ -1,0 +1,36 @@
+:root {
+    --aqua: #0ea5e9;
+    --dark-blue: #0c4a6e;
+    --bg: #f0f9ff;
+}
+
+body { background: var(--bg); font-family: 'Segoe UI', sans-serif; margin: 0; }
+
+.app-header { background: var(--aqua); color: white; padding: 30px 20px; border-radius: 0 0 30px 30px; }
+.header-main { display: flex; justify-content: space-between; align-items: center; }
+
+.view { padding: 20px; animation: slideUp 0.4s ease; }
+.hidden { display: none; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } }
+
+.card { background: white; padding: 20px; border-radius: 20px; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.1); margin-bottom: 20px; }
+.water-card { text-align: center; border: 2px solid #e0f2fe; }
+
+/* Progress Bar */
+.limit-bar { background: #e0f2fe; height: 12px; border-radius: 10px; margin: 20px 0; overflow: hidden; }
+#usageFill { background: var(--aqua); height: 100%; transition: 0.5s ease-in-out; }
+
+/* Navigation */
+.bottom-nav { position: fixed; bottom: 0; width: 100%; height: 75px; background: white; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid #bae6fd; }
+.nav-item { color: #bae6fd; font-size: 22px; cursor: pointer; transition: 0.3s; padding: 10px; }
+.nav-item.active { color: var(--aqua); transform: scale(1.2); }
+
+.log-btn { width: 100%; padding: 12px; border: 1px solid #bae6fd; background: white; border-radius: 10px; margin-bottom: 10px; cursor: pointer; text-align: left; transition: 0.2s; }
+.log-btn:hover { background: #f0f9ff; }
+.btn-action { width: 100%; padding: 12px; background: var(--dark-blue); color: white; border: none; border-radius: 10px; cursor: pointer; }
+
+/* Stats Simulation */
+.stats-bar-chart { display: flex; align-items: flex-end; justify-content: space-around; height: 100px; padding-top: 20px; }
+.stats-bar-chart div { width: 30px; background: var(--aqua); border-radius: 5px; color: white; font-size: 10px; text-align: center; }
+
+.toast { position: fixed; bottom: 100px; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: 10px 20px; border-radius: 50px; z-index: 100; transition: 0.3s; }

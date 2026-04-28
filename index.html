@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AquaGuard - Save Every Drop</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <div class="header-main">
+                <h1>AquaGuard 🌊</h1>
+                <div class="water-drop-icon"><i class="fa-solid fa-droplet"></i></div>
+            </div>
+        </header>
+
+        <main id="app-view">
+            <section id="home-view" class="view">
+                <div class="card water-card">
+                    <small>Today's Consumption</small>
+                    <h1 id="totalLitres">0 L</h1>
+                    <div class="limit-bar">
+                        <div id="usageFill" style="width: 0%"></div>
+                    </div>
+                    <p id="statusMsg">Stay under 50L today!</p>
+                </div>
+            </section>
+
+            <section id="usage-view" class="view hidden">
+                <div class="card">
+                    <h3>Log Water Activity</h3>
+                    <div class="btn-grid">
+                        <button onclick="logWater(5)" class="log-btn">🚿 Shower (5L)</button>
+                        <button onclick="logWater(2)" class="log-btn">🍽️ Dishes (2L)</button>
+                        <button onclick="logWater(10)" class="log-btn">🧺 Laundry (10L)</button>
+                        <button onclick="logWater(1)" class="log-btn">🚰 Other (1L)</button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="goals-view" class="view hidden">
+                <div class="card">
+                    <h3>Daily Goal</h3>
+                    <input type="number" id="goalInput" placeholder="Set Limit (e.g. 50L)">
+                    <button onclick="setGoal()" class="btn-action">Update Goal</button>
+                </div>
+            </section>
+
+            <section id="stats-view" class="view hidden">
+                <div class="card">
+                    <h3>Weekly Progress</h3>
+                    <div class="stats-bar-chart">
+                        <div style="height: 40%">M</div>
+                        <div style="height: 60%">T</div>
+                        <div style="height: 30%">W</div>
+                        <div style="height: 80%">T</div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <nav class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home', this)"><i class="fa-solid fa-house-tsunami"></i></div>
+            <div class="nav-item" onclick="switchTab('usage', this)"><i class="fa-solid fa-faucet-drip"></i></div>
+            <div class="nav-item" onclick="switchTab('goals', this)"><i class="fa-solid fa-bullseye"></i></div>
+            <div class="nav-item" onclick="switchTab('stats', this)"><i class="fa-solid fa-chart-simple"></i></div>
+        </nav>
+    </div>
+
+    <div id="toast" class="toast hidden"></div>
+    <script src="script.js"></script>
+</body>
+</html>
